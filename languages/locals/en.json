@@ -1,0 +1,809 @@
+{
+  "defaultError": "An error occurred, please try again later",
+  "defaultErrorregister_email_address_page": "This email address is already in use",
+  "chooseLanguage": "Choose Language",
+  "loading_more": "Loading...",
+  "login_page": {
+    "welcomeBack": "Welcome back",
+    "description": "Huddle - Share Freedom",
+    "usernameOrEmail": "Username or Email",
+    "usernameOrEmailPlaceholder": "username@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "********",
+    "dontHaveAnAccountYet": "Don't have an account yet?",
+    "signUp": "Sign up",
+    "forgotPassword": "Forgot password?",
+    "login": "Login",
+    "wrongEmailOrPassword": "Wrong email or password"
+  },
+  "select_university_page": {
+    "title": "Select your university"
+  },
+  "deactivate_account" : "Deactivate account",
+  "delete_account" : "Delete account",
+  "register_email_address_page": {
+    "title": "Enter your email",
+    "enterYourMailPlaceholder": "Enter your student email address",
+    "pleaseEnterAValidEmailFormat": "Please enter a valid email format",
+    "continue": "Continue",
+    "byContinuingYouAgreeTo": "By continuing you agree to our",
+    "termsOfService": "Terms of Service",
+    "and": "and",
+    "privacyPolicy": "Privacy Policy"
+  },
+  "email_verification_page": {
+    "title": "Verify your email address",
+    "verifyEmailAddress": "Verify your email address",
+    "aVerificationCodeHasBeenSentToYourEmailAddress": "A verification code has been sent to your email address",
+    "didNotReceiveCode": "Didn't receive the code?",
+    "resendVerificationCode": "Resend a verification code",
+    "invalidCode": "Invalid code"
+  },
+  "personal_information_page": {
+    "title": "Personal information",
+    "name": "Name",
+    "surname": "Surname",
+    "nameIsRequired": "Name is required",
+    "surnameIsRequired": "Surname is required",
+    "nameEnglishOnly": "Name must contain only English letters",
+    "surnameEnglishOnly": "Surname must contain only English letters",
+    "dateOfBirth": "Date of birth",
+    "continue": "Continue",
+    "ageMustBe16Plus": "Your age must be 16+",
+    "bioMaxLength": "Bio must be 100 characters or less",
+    "bioFirstLineEmpty": "First line cannot be empty",
+    "bioMaxLines": "Maximum 3 lines allowed"
+  },
+  "account_information_page": {
+    "title": "Account information",
+    "username": "Username",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "usernameIsRequired": "Username is required",
+    "usernameTaken": "· Username is already taken",
+    "usernameMinLength": "· Username must be at least 4 characters long",
+    "usernameFormat": "· Username can only contain lowercase letters, numbers, and underscores",
+    "passwordMinLength": "· Must be at least 8 characters long",
+    "passwordDigit": "· Use at least one digit (0-9)",
+    "passwordSpecial": "· Use at least one special character (@#$%?&!(),./)",
+    "passwordCase": "· Use lowercase and uppercase letters (a-Z)",
+    "passwordsDoNotMatch": "· Passwords do not match",
+    "continue": "Continue",
+    "passwordSuccess": "Everything is good",
+    "confirmPasswordSuccess": "And passwords match to each other"
+  },
+  "education_page": {
+    "title": "Education",
+    "university": "University",
+    "levelOfEducation": "Level of education",
+    "yearOfGraduation": "Year of graduation",
+    "faculty": "Faculty",
+    "speciality": "Speciality",
+    "bachelor": "Bachelor",
+    "master": "Master",
+    "phd": "PhD"
+  },
+  "profile_image_page": {
+    "skip": "Skip",
+    "welcome": "Welcome",
+    "youAreAllSet": "You're all set!",
+    "takeAMinuteToUploadYourProfilePoto": "Take a minute to upload your profile photo"
+  },
+  "forgot_password_page": {
+    "title": "Enter your E-mail",
+    "description": "Enter the email address associated with your account",
+    "placeholder": "Type your E-mail",
+    "verify": "Verify",
+    "noMailFound": "No mail found"
+  },
+  "change_password_page": {
+    "title": "Change password",
+    "description": "You’ll be logged out of all sessions except this one",
+    "rules": "The password must contain at least 8 characters",
+    "newPassword": "New password",
+    "continue": "Continue"
+  },
+  "password_reset_page": {
+    "YourPasswordHasBeenChangedSuccessfully": "Your password has been changed successfully"
+  },
+  "no_connection_page": {
+    "InternetConnectionLost": "Internet connection lost",
+    "PleaseCheckYourInternetConnectionAndTryAgain": "Please check your internet connection and try again",
+    "Refresh": "Refresh"
+  },
+  "problem_page": {
+    "We'llBeBackShortly": "We'll be back shortly.",
+    "ThanksForYourPatience": "Thanks for your patience",
+    "PleaseComeBackLater": "Please come back later",
+    "Refresh": "Refresh"
+  },
+  "settings": {
+    "account_settings": {
+      "title": "Account settings",
+      "account_management": "Account management",
+      "account_confidentiality": "Account confidentiality",
+      "change_password": "Security",
+      "saved_publications": "Saved Publications",
+      "blocked_users": "Blocked users"
+    },
+    "information_and_support": {
+      "title": "Information and support",
+      "help": "Help",
+      "information": "Information",
+      "language": "Language"
+    },
+    "logout": "Log out",
+    "account_management": {
+      "personal_settings": "Personal settings",
+      "personal_settings_description": "See information about your account and make changes",
+      "email_address": "Email address",
+      "personal_information": "Personal information",
+      "account_information": "Account information",
+      "education_information": "Education information",
+      "change_username": "Change username"
+    },
+    "account_verification": {
+      "upload": "Upload a photo of class schedule",
+      "text": "Show your class schedule to identify your account",
+      "select": "Select file",
+      "or": "or",
+      "take_photo": "Take a photo",
+      "success": "Your files have been successfully submitted. Our team will review them shortly.",
+      "done": "Your verification is being reviewed",
+      "verification": "Account Verification"
+    },
+    "personal": {
+      "cancel": "Cancel",
+      "select": "Select Date",
+      "done": "Done",
+      "loading": "Loading your profile...",
+      "friends": "My Friends",
+      "posts": "Posts",
+      "questions": "Questions",
+      "reposts": "Reposts",
+      "drugs": "Friends",
+      "confs": "Confs",
+      "select_date": "Select Date"
+    },
+    "saved": {
+      "no_saved_posts": "No Saved Posts",
+      "no_saved_confs": "No Saved Confs",
+      "no_saved_questions": "No Saved Questions",
+      "no_saved_reposts": "No Saved Reposts",
+      "start_saving_hint": "Start saving posts, confs, questions, and reposts to see them here."
+    },
+    "user_settings": {
+      "change_picture": "Change picture",
+      "name": "Name",
+      "surname": "Surname",
+      "date_of_birth": "Date of birth",
+      "bio": "Bio",
+      "confirm": "Confirm"
+    },
+    "account_confidentiality": {
+      "account_confidentiality": "Account confidentiality",
+      "who_sees_my_personal_info": "Who sees my personal information?",
+      "profile_visibility": "Profile visibility",
+      "who_can_see_my_friends": "Who can see my friends?",
+      "who_can_see_my_posts": "Who can see my posts?",
+      "who_can_see_my_questions": "Who can see my questions?",
+      "who_can_see_mt_unions": "Who can see my Unions?",
+      "who_can_tag_me": "Who can tag me?",
+      "who_can_send_me_message": "Who can send me  message request",
+      "who_can_interact_me_with_my_posts": "Who can interact me with my posts?",
+      "options": {
+        "public": "Public",
+        "friends": "Friends",
+        "only_me": "Only me"
+      }
+    },
+    "education_information": {
+      "university": "University"
+    },
+    "change_username": "Change username",
+    "change_username_description": "Change your username anytime and personalise your account",
+    "change": "Change",
+    "change_password": {
+      "password_settings": "Password settings",
+      "password_settings_description": "Manage passwords and login settings",
+      "change_password": "Change password",
+      "deactivate_account": "Deactivate account",
+      "delete_account": "Delete account",
+      "change_password_description1": "You’ll be logged out of all sessions except this one",
+      "change_password_description2": "The password must contain at least 6 characters",
+      "current_password": "Current password",
+      "new_password": "New password",
+      "confirm_password": "Confirm password",
+      "type_password": "Type password",
+      "password_mismatch_message": "New password and confirmation do not match",
+      "same_as_current_error": "New password must be different from current password"
+    },
+    "delete_account": {
+      "delete_huddle_account": "Deleting your Huddle account",
+      "delete_account_description1": "Deleting your account is permanent. Your Huddle account will no longer be available  and its data will be erased. If you just want to take a break, temporarily deactivate your account instead ",
+      "delete_account_description2": "We are saddened to see you leave. But before you do so, please let us know why you’re deleting your Huddle account",
+      "too_distracting": "Too distracting",
+      "privacy_concerns": "Privacy concerns",
+      "can't_find_people": "Cant find people to connect",
+      "what_i_have_joined": "Didn't find what i have joined here for",
+      "technical_problem": "Regular technical problem",
+      "graduated": "Graduated from YSU",
+      "anther_reason": "Another reason",
+      "continue": "Continue",
+      "cancel": "Cancel",
+      "confirm_deletion": "Please enter your password to confirm deletion",
+      "password": "Password",
+      "delete_account": "Delete Account",
+      "modal_description": "This action will permanently delete your account and all associated data. This can’t \nbe undone",
+      "delete": "Delete",
+      "enter_password": "Enter password"
+    },
+    "deactivate_account": {
+      "deactivate_huddle_account": "Deactivate your Huddle account",
+      "deactivate_account_description": "Deactivation is temporary. Your account will be disabled and will no longer be viewable in Huddle. Select the reason for deactivation.",
+      "too_distracting": "Too distracting",
+      "privacy_concerns": "Privacy concerns",
+      "can't_find_people": "Cant find people to connect",
+      "what_i_have_joined": "Didn't find what i have joined here for",
+      "technical_problem": "Regular technical problem",
+      "exam_season": "It's exam season",
+      "another_reason": "Other",
+      "second_question": "how many days do you want to suspend your \naccount for?",
+      "deactivate": "Deactivate",
+      "after_deactivation": "After a certain selected day, your account will automatically renew"
+    },
+    "block": {
+      "unblock": "Unblock",
+      "noUsers": "No blocked users",
+      "unblockUser": "Unblock user",
+      "unblockUserDescription": "After unblocked, the user will be able \nto send you messages and see \nyour content.",
+      "cancel": "Cancel"
+    },
+    "help": {
+      "faq": "FAQ",
+      "how_to_use": "How to use ?",
+      "contact_us": "Contact us",
+      "privacy_policy": "Privacy policy",
+      "user_agreement": "User agreement",
+      "about_us": "About us",
+      "report_problem": "Report problem"
+    },
+    "faq": {
+      "why_student_email": "Why does the app require my student email ?",
+      "why_student_email_answer": "We require your student email to verify your status as a student of Yerevan State University. Rest assured, your email is used solely for verification purposes and is neither stored or saved in our system after the verification process is complete. This helps us maintain a secure and authentic environment for all users.. \n",
+      "how_my_data_protected": "How is my data protected?",
+      "how_my_data_protected_answer": "As stated in our Privacy Policy, your personal data is never shared with third parties and is safeguarded by innovative solutions developed by our SRE team. Huddle is committed to maintaining secrecy and security, consequently ensuring that confessions made in Conf mode remain completely private—even from us.\n",
+      "how_i_report": "How do I report inappropriate content or users?\n",
+      "how_i_report_answer": "If you come across an inappropriate or harmful post or interaction, please report it right away. You can either provide evidence by sending it to our Huddle Support team or simply tap the three dots at the right edge of the post and select the \"Report\" option. Your vigilance helps us maintain a safe and respectful community.\n"
+    },
+    "contact_us": {
+      "customer_support": "Customer support",
+      "social_media": "Social media",
+      "email": "Email address",
+      "telegram": "Telegram"
+    },
+    "how_to_use": {
+      "title1": "Conf mode",
+      "description1": "Write anonymously without any concern of being exposed as your identity is hidden from everyone",
+      "title2": "Filter",
+      "description2": "Select the desired category from which you’d like to see posts",
+      "title3": "Union",
+      "description3": "Create an unparalleled bond with your friends through Unions, ensuring you stay informed and connected",
+      "title4": "Add post",
+      "description4": "Create posts using four unique modes: Question, Confidential, Event, Suggestion and regular, each meant for different user interactions and preferences.",
+      "title5": "Notification",
+      "description5": "Receive alerts about the latest interactions and important updates to stay informed",
+      "title6": "Verified answer",
+      "description6": "After receiving answers to your questions you can verify the response you believe to be correct"
+    },
+    "report_problem": {
+      "title": "Report the problem you have encountered on Huddle. Our team will contact you shortly",
+      "label": "Essence of the problem",
+      "placeholder": "Choose problem",
+      "cant_form_unions": "Can’t form Unions",
+      "post_models": "Post modes are not working properly",
+      "app_slow": "App is being slow",
+      "other": "Other",
+      "report": "Report",
+      "type_your_report": "Type your report",
+      "success": "Your report is sent successfully"
+    },
+    "logOut": {
+      "logOut": "Log out",
+      "logOutFromAccount": "Log out from account",
+      "logOutDescription": "Are you sure you want to log out?",
+      "cancel": "Cancel"
+    },
+    "personal_information_page": {
+      "title": "Personal information",
+      "name": "Name",
+      "surname": "Surname",
+      "nameIsRequired": "Name is required",
+      "surnameIsRequired": "Surname is required",
+      "dateOfBirth": "Date of birth",
+      "continue": "Continue"
+    },
+    "account_information_page": {
+      "title": "Account information",
+      "username": "Username",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "usernameIsRequired": "Username is required",
+      "usernameTaken": "· Username is already taken",
+      "usernameFormat": "· Username can only contain lowercase letters, numbers, and underscores",
+      "passwordMinLength": "· Must be at least 8 characters long",
+      "passwordDigit": "· Use at least one digit (0-9)",
+      "passwordSpecial": "· Use at least one special character (@#$%?&!(),./)",
+      "passwordCase": "· Use lowercase and uppercase letters (a-Z)",
+      "passwordsDoNotMatch": "· Passwords do not match",
+      "continue": "Continue",
+      "passwordSuccess": "Everything is good",
+      "confirmPasswordSuccess": "And passwords match to each other"
+    },
+    "education_page": {
+      "title": "Education",
+      "university": "University",
+      "levelOfEducation": "Level of education",
+      "yearOfGraduation": "Year of graduation",
+      "faculty": "Faculty",
+      "speciality": "Speciality",
+      "bachelor": "Bachelor",
+      "master": "Master",
+      "phd": "PhD"
+    },
+    "profile_image_page": {
+      "skip": "Skip",
+      "welcome": "Welcome",
+      "youAreAllSet": "You're all set!",
+      "takeAMinuteToUploadYourProfilePoto": "Take a minute to upload your profile photo"
+    },
+    "forgot_password_page": {
+      "title": "Enter your E-mail",
+      "description": "Enter the email address associated with your account",
+      "placeholder": "Type your E-mail",
+      "verify": "Verify"
+    },
+    "change_password_page": {
+      "title": "Change password",
+      "description": "You’ll be logged out of all sessions except this one",
+      "rules": "The password must contain at least 8 characters",
+      "newPassword": "New password",
+      "continue": "Continue"
+    },
+    "password_reset_page": {
+      "YourPasswordHasBeenChangedSuccessfully": "Your password has been changed successfully"
+    },
+    "no_connection_page": {
+      "InternetConnectionLost": "Internet connection lost",
+      "PleaseCheckYourInternetConnectionAndTryAgain": "Please check your internet connection and try again",
+      "Refresh": "Refresh"
+    },
+    "problem_page": {
+      "We'llBeBackShortly": "We'll be back shortly.",
+      "ThanksForYourPatience": "Thanks for your patience",
+      "PleaseComeBackLater": "Please come back later",
+      "Refresh": "Refresh"
+    },
+    "settings": {
+      "account_settings": {
+        "title": "Account settings",
+        "account_management": "Account management",
+        "account_confidentiality": "Account confidentiality",
+        "change_password": "Change password",
+        "saved_publications": "Saved Publications",
+        "blocked_users": "Blocked users"
+      },
+      "information_and_support": {
+        "title": "Information and support",
+        "help": "Help",
+        "information": "Information",
+        "language": "Language"
+      },
+      "logout": "Log out",
+      "account_management": {
+        "personal_settings": "Personal settings",
+        "personal_settings_description": "See information about your account and make changes",
+        "email_address": "Email address",
+        "personal_information": "Personal information",
+        "account_information": "Account information",
+        "education_information": "Education information",
+        "change_username": "Change username"
+      },
+      "user_settings": {
+        "change_picture": "Change picture",
+        "name": "Name",
+        "surname": "Surname",
+        "date_of_birth": "Date of birth",
+        "bio": "Bio",
+        "confirm": "Confirm"
+      },
+      "account_confidentiality": {
+        "account_confidentiality": "Account confidentiality",
+        "who_sees_my_personal_info": "Who sees my personal information?",
+        "profile_visibility": "Profile visibility",
+        "who_can_see_my_friends": "Who can see my friends?",
+        "who_can_see_my_posts": "Who can see my posts?",
+        "who_can_see_my_questions": "Who can see my questions?",
+        "who_can_see_mt_unions": "Who can see my Unions?",
+        "who_can_tag_me": "Who can tag me?",
+        "who_can_send_me_message": "Who can send me  message request",
+        "who_can_interact_me_with_my_posts": "Who can interact me with my posts?",
+        "options": {
+          "public": "Public",
+          "friends": "Friends",
+          "only_me": "Only me"
+        }
+      },
+      "education_information": {
+        "university": "University"
+      },
+      "change_username": "Change username",
+      "change_username_description": "Change your username anytime and personalise your account",
+      "change": "Change",
+      "change_password": {
+        "password_settings": "Password settings",
+        "password_settings_description": "Manage passwords and login settings",
+        "change_password": "Change password",
+        "deactivate_account": "Deactivate account",
+        "delete_account": "Delete account",
+        "change_password_description1": "You’ll be logged out of all sessions except this one",
+        "change_password_description2": "The password must contain at least 6 characters",
+        "current_password": "Current password",
+        "new_password": "New password",
+        "confirm_password": "Confirm password",
+        "type_password": "Type password",
+        "password_mismatch_message": "New password and confirmation do not match"
+      },
+      "delete_account": {
+        "delete_huddle_account": "Deleting your Huddle account",
+        "delete_account_description1": "Deleting your account is permanent. Your Huddle account will no longer be available  and its data will be erased. If you just want to take a break, temporarily deactivate your account instead ",
+        "delete_account_description2": "We are saddened to see you leave. But before you do so, please let us know why you’re deleting your Huddle account",
+        "too_distracting": "Too distracting",
+        "privacy_concerns": "Privacy concerns",
+        "can't_find_people": "Cant find people to connect",
+        "what_i_have_joined": "Didn't find what i have joined here for",
+        "technical_problem": "Regular technical problem",
+        "graduated": "Graduated from YSU",
+        "anther_reason": "Another reason",
+        "continue": "Continue",
+        "cancel": "Cancel",
+        "confirm_deletion": "Please enter your password to confirm deletion",
+        "password": "Password",
+        "delete_account": "Delete Account",
+        "modal_description": "This action will permanently delete your account and all associated data. This can’t \nbe undone",
+        "delete": "Delete"
+      },
+      "deactivate_account": {
+        "deactivate_huddle_account": "Deactivate your Huddle account",
+        "deactivate_account_description": "Deactivation is temporary. Your account will be disabled and will no longer be viewable in Huddle. Select the reason for deactivation.",
+        "too_distracting": "Too distracting",
+        "privacy_concerns": "Privacy concerns",
+        "can't_find_people": "Cant find people to connect",
+        "what_i_have_joined": "Didn't find what i have joined here for",
+        "technical_problem": "Regular technical problem",
+        "exam_season": "It's exam season",
+        "another_reason": "Other",
+        "second_question": "how many days do you want to suspend your \naccount for?",
+        "deactivate": "Deactivate",
+        "after_deactivation": "After a certain selected day, your account will automatically renew"
+      },
+      "block": {
+        "unblock": "Unblock",
+        "noUsers": "No blocked users",
+        "unblockUser": "Unblock user",
+        "unblockUserDescription": "After unblocked, the user will be able \nto send you messages and see \nyour content.",
+        "cancel": "Cancel"
+      },
+      "help": {
+        "faq": "FAQ",
+        "how_to_use": "How to use ?",
+        "contact_us": "Contact us",
+        "privacy_policy": "Privacy policy",
+        "user_agreement": "User agreement",
+        "about_us": "About us",
+        "report_problem": "Report problem"
+      },
+      "faq": {
+        "why_student_email": "Why does the app require my student email ?",
+        "why_student_email_answer": "We require your student email to verify your status as a student of Yerevan State University. Rest assured, your email is used solely for verification purposes and is neither stored or saved in our system after the verification process is complete. This helps us maintain a secure and authentic environment for all users.. \n",
+        "how_my_data_protected": "How is my data protected?",
+        "how_my_data_protected_answer": "As stated in our Privacy Policy, your personal data is never shared with third parties and is safeguarded by innovative solutions developed by our SRE team. Huddle is committed to maintaining secrecy and security, consequently ensuring that confessions made in Conf mode remain completely private—even from us.\n",
+        "how_i_report": "How do I report inappropriate content or users?\n",
+        "how_i_report_answer": "If you come across an inappropriate or harmful post or interaction, please report it right away. You can either provide evidence by sending it to our Huddle Support team or simply tap the three dots at the right edge of the post and select the \"Report\" option. Your vigilance helps us maintain a safe and respectful community.\n"
+      },
+      "contact_us": {
+        "customer_support": "Customer support",
+        "social_media": "Social media",
+        "email": "Email address",
+        "telegram": "Telegram"
+      },
+      "how_to_use": {
+        "title1": "Conf mode",
+        "description1": "Write anonymously without any concern of being exposed as your identity is hidden from everyone",
+        "title2": "Filter",
+        "description2": "Select the desired category from which you’d like to see posts",
+        "title3": "Union",
+        "description3": "Create an unparalleled bond with your friends through Unions, ensuring you stay informed and connected",
+        "title4": "Add post",
+        "description4": "Create posts using four unique modes: Question, Confidential, Event, Suggestion and regular, each meant for different user interactions and preferences.",
+        "title5": "Notification",
+        "description5": "Receive alerts about the latest interactions and important updates to stay informed",
+        "title6": "Verified answer",
+        "description6": "After receiving answers to your questions you can verify the response you believe to be correct"
+      },
+      "report_problem": {
+        "title": "Report the problem you have encountered on Huddle. Our team will contact you shortly",
+        "label": "Essence of the problem",
+        "placeholder": "Choose problem",
+        "cant_form_unions": "Can’t form Unions",
+        "post_models": "Post modes are not working properly",
+        "app_slow": "App is being slow",
+        "other": "Other",
+        "report": "Report",
+        "type_your_report": "Type your report",
+        "success": "Your report is sent successfully"
+      },
+      "logOut": {
+        "logOut": "Log out",
+        "logOutFromAccount": "Log out from account",
+        "logOutDescription": "Are you sure you want to log out?",
+        "cancel": "Cancel"
+      }
+    },
+    "post": {
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "justNow": "Just now",
+      "minuteAgo": "m",
+      "minutesAgo": "m",
+      "hourAgo": "h",
+      "hoursAgo": "h",
+      "dayAgo": "d",
+      "daysAgo": "d",
+      "weekAgo": "w",
+      "weeksAgo": "w",
+      "monthAgo": "mo",
+      "monthsAgo": "mo",
+      "yearAgo": "y",
+      "yearsAgo": "y",
+      "new": "New",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "last_seven_days": "Last 7 days",
+      "earlier": "Earlier",
+      "noNotifications": "No Notifications"
+    },
+    "feed_options": {
+      "save": "Save",
+      "share": "Share",
+      "report": "Report",
+      "delete": "Delete"
+    },
+    "likes_bottom_sheet": {
+      "title": "Likes"
+    },
+    "comments_bottom_sheet": {
+      "title": "Comments",
+      "noComments": "No Comments",
+      "writeAComment": "Write a comment..."
+    }
+  },
+  "answers_bottom_sheet": {
+    "title": "Answers",
+    "noAnswers": "No Answers",
+    "reply": "Reply to Answer",
+    "typeReply": "Type your reply...",
+    "moreReplies": "More replies",
+    "loading": "Loading..."
+  },
+  "comment_actions": {
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "giphy": {
+    "choose_gif": "Choose a GIF",
+    "choose_sticker": "Choose a Sticker",
+    "gifs": "GIFs",
+    "stickers": "Stickers",
+    "search_gifs": "Search gifs...",
+    "search_stickers": "Search stickers...",
+    "results_for": "Results for",
+    "trending_gifs": "Trending Gifs",
+    "trending_stickers": "Trending Stickers",
+    "loading_gifs": "Loading gifs...",
+    "loading_stickers": "Loading stickers...",
+    "no_gifs_found": "No gifs found for your search",
+    "no_stickers_found": "No stickers found for your search",
+    "no_gifs_available": "No gifs available",
+    "no_stickers_available": "No stickers available"
+  },
+  "network": {
+    "network": "Network",
+    "network1": "Network"
+  },
+  "update": {
+    "title": "NEW UPDATE IS AVAILABLE",
+    "subtitle": "Update your application to the latest version",
+    "updateButton": "Update now",
+    "notNowButton": "Not now"
+  },
+  "conf_post": {
+    "post": "Post",
+    "edit": "Edit",
+    "placeholder": "Share your thoughts...",
+    "gallery": "Gallery",
+    "camera": "Camera",
+    "questions": "Type your question",
+    "title": "Enter title",
+    "video": "Video"
+  },
+  "edit": {
+    "edit": "Edit",
+    "edit_profile": "Edit Profile"
+  },
+  "media": {
+    "no": "No media to display",
+    "set_as_main_picture": "Set as main picture",
+    "delete": "Delete image",
+    "no_actions": "No actions available (No photo ID)"
+  },
+  "friends": {
+    "want": "Wanted to add you to friend",
+    "joke": "No friend requests yet",
+    "requests": "Requests",
+    "cancel": "Cancel Request",
+    "unfriend": "Unfriend",
+    "sent": "Request sent"
+  },
+  "preview": "Preview",
+  "maybe": "People you may know",
+  "see_all": "See all",
+  "see_less": "See less",
+  "whatisnew": "Whats New?",
+  "vote": "Vote",
+  "unknown_user": "Anonymous",
+  "blockUser": {
+    "header": "After your block user can't",
+    "cantMessage": "Send you messages",
+    "cantFind": "Find your profile and content in Huddle",
+    "noNotification": "The user will not receive a notification that you have blocked him",
+    "canUnblock": "You can unblock a user at any time in the settings section.",
+    "wantToBlock": "Want to block {{firstName}} {{lastName}} ?",
+    "blockButton": "Block"
+  },
+  "blockedUser": {
+    "header": "You have blocked this user. They can't",
+    "cantMessage": "Send you messages",
+    "cantFind": "Find your profile and content in Huddle",
+    "noNotification": "The user did not receive a notification that you blocked them",
+    "canUnblock": "You can unblock this user at any time",
+    "unblockButton": "Unblock",
+    "unblockConfirm": "Unblock {{firstName}} {{lastName}}?",
+    "unblockDescription": "After unblocking, this user will be able to send you messages and see your content."
+  },
+  "not_found": "Publication doesn't exist",
+  "sorry": "Seems It's been deleted or the link is incorrect",
+  "loading": "Loading...",
+  "friend": "Friends",
+  "view_answers": "View answers",
+  "question": "Question",
+  "report": "Report",
+  "why": "Why are you reporting this post?",
+  "describe": "Describe the problem",
+  "details": "Details about the problem",
+  "halal": "You've successfully reported a publication",
+  "thanksForHelping": "Thank you for helping us improve our content",
+  "reporting": {
+    "confirm": "Why would you like to report this publication?",
+    "option_1": "I do not like it",
+    "option_2": "It's spam",
+    "option_3": "Fake information",
+    "option_4": "Fraud or deception",
+    "option_5": "Rights violation",
+    "option_6": "Sale of narcotic drugs",
+    "option_7": "Other"
+  },
+  "share": "Share",
+  "answer_actions": {
+    "report": "Report",
+    "share": "Share",
+    "delete": "Delete"
+  },
+  "add": {
+    "post": "Add Post",
+    "question": "Add Question",
+    "conf": "Add Conf"
+  },
+  "answer_icons": {
+    "report": "Report Answer",
+    "share": "Share Answer",
+    "delete": "Delete",
+    "block_user": "Block User"
+  },
+  "button": {
+    "submit": "Submit",
+    "reupload": "Re-upload",
+    "choose": "Choose from gallery",
+    "share_profile": "Share Profile",
+    "copy_link": "Copy Link",
+    "accept": "Accept",
+    "decline": "Decline",
+    "accepted": "Accepted",
+    "add": "Add",
+    "cancel": "Cancel"
+  },
+  "save": "Save",
+  "feed": "Feed",
+  "conf": "Conf",
+  "repost": "Repost",
+  "reposted": "Reposted",
+  "content": "Type content...",
+  "edit_question": "Edit Question",
+  "edit_post": "Edit Post",
+  "edit_conf": "Edit Conf",
+  "add_conf": "Add Conf",
+  "edit_title": "Title",
+  "edit_harc": "Question",
+  "search": "Search",
+  "seeAll": "See all",
+  "seeLess": "See less",
+  "blocked": "Blocked Users",
+  "help": "Help",
+  "information": "Information",
+  "language": "Language",
+  "report_problem": "Report Problem",
+  "how_to_use": "How to use ?",
+  "contact_us": "Contact Us",
+  "notifications": "Notifications",
+  "View more replies": "More replies",
+  "addFriend": "Add Friend",
+  "error_messages": {
+    "post_by_id": "Failed to get post by id",
+    "conf_by_id": "Failed to get conf by id",
+    "question_by_id": "Failed to get question by id",
+    "edit_post": "Failed to edit post",
+    "edit_question": "Failed to edit question",
+    "edit_repost": "Failed to edit repost",
+    "delete_account": "Delete Account",
+    "deactivate_account": "Deactivate account",
+    "account_verification": "Account Verification",
+    "unfriend": "Unfriend",
+    "noRepostsYet": "No reposts yet",
+    "noPostsYet": "No posts yet",
+    "noQuestionsYet": "No questions yet"
+  },
+  "noRepostsYet": "No reposts yet",
+  "noPostsYet": "No posts yet",
+  "noQuestionsYet": "No questions yet",
+  "no_posts_yet": "There are no posts yet",
+  "no_posts_found": "No recommended posts found",
+  "no_questions_yet": "There are no questions yet",
+  "no_reposts_yet": "There are no reposts yet",
+  "text_limits": {
+    "characters": "Characters",
+    "lines": "Lines"
+  },
+  "verification": {
+    "title": "Verification",
+    "pending_description": "Your documents are under review. We will notify you once the process is complete.",
+    "not_verified_description": "To access this feature, please verify your account.",
+    "got_it": "Got it",
+    "verify_now": "Verify Now"
+  },
+  "back": "Back ",
+  "info_bottom_sheet": {
+    "title": "Information",
+    "university": "University",
+    "faculty": "Faculty",
+    "learning_program": "Learning Program",
+    "degree": "Degree",
+    "bod": "Birthdate"
+  },
+  "copied": "Copied to clipboard",
+  "fail_to_copy": "Failed to copy",
+  "illegal_words": {
+    "title": "Content Warning",
+    "description": "Your post contains inappropriate words that are not allowed:",
+    "button": "Understood"
+  }
+}

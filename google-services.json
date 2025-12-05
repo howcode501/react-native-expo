@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "626783612996",
+    "project_id": "huddle-notificaion",
+    "storage_bucket": "huddle-notificaion.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:626783612996:android:e122de59aaec3b129b0c11",
+        "android_client_info": {
+          "package_name": "com.goro12.HuddleForStudents"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqqcHPlvEeAsUwXnLIrwQ91n-_JqHDM1w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,140 @@
+name: Build & Submit
+
+on:
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Environment (development or production)"
+        type: choice
+        required: true
+        default: "development"
+        options:
+          - development
+          - production
+      platform:
+        description: "Platform (android, ios, or both)"
+        type: choice
+        required: true
+        default: "android"
+        options:
+          - android
+          - ios
+          - both
+
+env:
+  NODE_ENV: production
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      build_url: ${{ steps.build.outputs.build_url }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 22.11.0
+
+      - name: Install dependencies
+        run: npm install --production
+        
+      - name: Install specific dependencies
+        run: npm install react-native-reanimated@3.16.7 react-native-pager-view@6.7.0
+
+      - name: Install eas-cli
+        run: npm install -g eas-cli
+
+      - name: Configure Service Account Key
+        run: |
+          echo "${{ secrets.SERVICE_ACCOUNT_KEY }}" > ./service-account-key.json
+
+      - name: Login to Expo
+        run: |
+          npx expo login -u "${{ secrets.EXPO_USERNAME }}" -p "${{ secrets.EXPO_PASSWORD }}" $CI=1
+      - name: Initialize EAS Project
+        run: |
+          eas init  --id 383dd893-1ab5-4082-a99e-8321ad795abf --force --non-interactive
+          
+      - name: Increment Version Code
+        id: increment_version
+        run: |
+          # Pull the environment for production
+          eas env:pull --environment "${{ github.event.inputs.env }}" --non-interactive
+          
+          # Get the current version code
+          CURRENT_VERSION_CODE=$(grep "VERSION_CODE" .env.local | cut -d '=' -f 2)
+          CURRENT_APP_VERSION=$(grep "APP_VERSION" .env.local | cut -d '=' -f 2)
+          NEW_VERSION_CODE=$((CURRENT_VERSION_CODE + 1))
+          if [ "${{ github.event.inputs.env }}" == "production" ]; then
+            NEW_APP_VERSION=$(echo "$CURRENT_APP_VERSION" | awk -F. '{ $2 = $2 + 1; print $1 "." $2 "." $3 }')
+          elif [ "${{ github.event.inputs.env }}" == "development" ]; then
+            NEW_APP_VERSION=$(echo "$CURRENT_APP_VERSION" | awk -F. '{ $3 = $3 + 1; print $1 "." $2 "." $3 }')
+          else
+            echo "Invalid environment:"
+            exit 1
+          fi
+          echo "Updated version: $NEW_APP_VERSION"
+          echo $NEW_VERSION_CODE
+          
+          # Update the environment variable on EAS server
+          eas env:update --variable-name=VERSION_CODE --value=$NEW_VERSION_CODE  --non-interactive
+          eas env:update --variable-name=APP_VERSION --value=$NEW_APP_VERSION --variable-environment="${{ github.event.inputs.env }}"  --non-interactive
+          if [ "${{ github.event.inputs.env }}" == "production" ]; then
+            eas env:update --variable-name=APP_VERSION --value=$NEW_APP_VERSION --variable-environment=development  --non-interactive
+          fi
+          # Output the new version code for later use
+          echo "New Version Code: $NEW_VERSION_CODE"
+          echo "New App Version Code: $NEW_APP_VERSION"
+     
+
+      - name: Build for Android
+        id: build
+        if: ${{ github.event.inputs.platform == 'android' || github.event.inputs.platform == 'both' }}
+        run: |
+          eas build -p android --profile "${{ github.event.inputs.env }}" --non-interactive | grep -o 'https://expo.dev/artifacts[^ ]*' > artifact_url.txt
+          BUILD_URL=$(cat artifact_url.txt)
+          echo "Build URL: $BUILD_URL"
+          echo "build_url=$BUILD_URL" >> $GITHUB_OUTPUT
+
+      - name: Build for iOS
+        if: ${{ github.event.inputs.platform == 'ios' || github.event.inputs.platform == 'both' }}
+        run: |
+             eas build -p ios --profile "${{ github.event.inputs.env }}" --auto-submit --non-interactive --clear-cache
+
+      - name: Clean up
+        run: |
+          rm -f ./service-account-key.json
+
+  submit:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        
+      - name: Install dependencies
+        run: npm install --production
+        
+      - name: Install eas-cli
+        run: npm install -g eas-cli
+
+      - name: Configure Service Account Key
+        run: |
+           echo "${{ secrets.SERVICE_ACCOUNT_KEY }}" | base64 -d > ./service-account-key.json
+          
+      - name: Login to Expo
+        run: |
+          npx expo login -u "${{ secrets.EXPO_USERNAME }}" -p "${{ secrets.EXPO_PASSWORD }}" --non-interactive
+          
+      - name: Submit Android
+        if: ${{ github.event.inputs.platform == 'android' || github.event.inputs.platform == 'both' }}
+        run: |
+          BUILD_URL="${{ needs.build.outputs.build_url }}"
+          eas submit -p android --url $BUILD_URL --profile "${{ github.event.inputs.env }}" --non-interactive 
+
+      - name: Clean up
+        run: |
+          rm -f ./service-account-key.json

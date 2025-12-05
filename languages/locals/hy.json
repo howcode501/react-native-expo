@@ -1,0 +1,793 @@
+{
+  "defaultError": "Տեղի ունեցավ սխալ, խնդրում ենք փորձեք ավելի ուշ",
+  "defaultErrorregister_email_address_page": "Տվյալ էլ․ հասցեն արդեն գրանցված է",
+  "chooseLanguage": "Ընտրեք լեզուն",
+  "load_more": "Բեռնում է...",
+  "login_page": {
+    "welcomeBack": "Բարի Գալուստ",
+    "description": "Huddle - կիսվիր ազատությամբ",
+    "usernameOrEmail": "Էլ․ փոստ կամ օգտանուն",
+  "usernameOrEmailPlaceholder": "username@example.com",
+    "password": "Գաղտնաբառ",
+    "passwordPlaceholder": "********",
+    "dontHaveAnAccountYet": "Դեռ չունեք հաշիվ?",
+    "signUp": "Գրանցվել",
+    "forgotPassword": "Մոռացել եք գաղտնաբառը?",
+    "login": "Մուտք",
+    "wrongEmailOrPassword": "Սխալ էլ․ փոստ կամ գաղտնաբառ"
+  },
+  "select_university_page": {
+    "title": "Ո՞ր Համալսարանից եք"
+  },
+  "register_email_address_page": {
+    "title": "Մուտքագրեք ձեր էլ․ հասցեն",
+    "enterYourMailPlaceholder": "Մուտքագրեք ձեր ուսանողական էլ․ հասցեն",
+    "pleaseEnterAValidEmailFormat": "Խնդրում ենք մուտքագրել վավեր էլ․ հասցեի ձևաչափ",
+    "continue": "Շարունակել",
+    "byContinuingYouAgreeTo": "Շարունակելով դուք համաձայնվում եք մեր",
+    "termsOfService": "Օգտագործման պայմաններին",
+    "and": "և",
+    "privacyPolicy": "Գաղտնիության քաղաքականությանը"
+  },
+  "email_verification_page": {
+    "title": "Հաստատեք Ձեր էլ․ հասցեն",
+    "verifyEmailAddress": "Մուտքագրեք հաստատման կոդը",
+    "aVerificationCodeHasBeenSentToYourEmailAddress": "Հաստատման կոդը ուղարկվել է ձեր էլ․ հասցեին",
+    "didNotReceiveCode": "Չեք ստացել կոդը?",
+    "resendVerificationCode": "Ուղարկել նորից",
+    "invalidCode": "Սխալ կոդ"
+  },
+  "personal_information_page": {
+    "title": "Անձնական տվյալներ",
+    "name": "Անուն",
+    "surname": "Ազգանուն",
+    "nameIsRequired": "Անունը պարտադիր է",
+    "surnameIsRequired": "Ազգանունը պարտադիր է",
+    "nameEnglishOnly": "Անունը պետք է պարունակի միայն անգլերեն տառեր",
+    "surnameEnglishOnly": "Ազգանունը պետք է պարունակի միայն անգլերեն տառեր",
+    "dateOfBirth": "Ծննդյան օր",
+    "continue": "Շարունակել",
+    "ageMustBe16Plus": "Ձեր տարիքը պետք է լինի 16+",
+    "bioMaxLength": "Բիոն պետք է պարունակել ոչ ավելի քան 100 նիշ",
+    "bioFirstLineEmpty": "Առաջին տողը չի կարող դատարկ լինել",
+    "bioMaxLines": "Թույլատրվում է առավելագույնը 3 տող"
+  },
+  "account_information_page": {
+    "title": "Հաշվի Կարգավորումներ",
+    "username": "Օգտանուն",
+    "password": "Գաղտնաբառ",
+    "confirmPassword": "Հաստատեք գաղտնաբառը",
+    "usernameIsRequired": "Օգտանունը պարտադիր է",
+    "usernameTaken": "· Օգտանունը արդեն զբաղեցված է",
+    "usernameMinLength": "· Օգտանունը պետք է լինի առնվազն 4 նիշ",
+    "usernameFormat": "· Օգտանունը կարող է պարունակել միայն փոքրատառեր, թվեր և ընդգծումներ",
+    "passwordMinLength": "· Պետք է լինի առնվազն 8 նիշ",
+    "passwordDigit": "· Օգտագործեք առնվազն մեկ թիվ (0-9)",
+    "passwordSpecial": "· Օգտագործեք առնվազն մեկ հատուկ նիշ (@#$%?&!(),./)",
+    "passwordCase": "· Օգտագործեք փոքրատառեր և մեծատառեր (a-Z)",
+    "passwordsDoNotMatch": "· Գաղտնաբառերը չեն համընկնում",
+    "continue": "Շարունակել",
+    "passwordSuccess": "Ամեն ինչ Ճիշտ է",
+    "confirmPasswordSuccess": "Եվ գաղտնաբառերը  համընկնում են"
+  },
+  "education_page": {
+    "title": "Համալսարանական Տվյալներ",
+    "university": "Համալսարան",
+    "levelOfEducation": "Կրթության աստիճան",
+    "yearOfGraduation": "Կուրս",
+    "faculty": "Ֆակուլտետ",
+    "speciality": "Մասնագիտություն",
+    "bachelor": "Բակալավր",
+    "master": "Մագիստրատ",
+    "phd": "ՓՀԴ"
+  },
+  "profile_image_page": {
+    "skip": "  Բաց թողնել  ",
+    "welcome": "Բարի Գալուստ",
+    "youAreAllSet": "Ամեն ինչ պատրաստ է!",
+    "takeAMinuteToUploadYourProfilePoto": "Պրոֆիլի լուսանկար ներբեռնելը կտևի վարկայններ"
+  },
+  "forgot_password_page": {
+    "title": "Մուտքագրեք Ձեր էլ․ հասցեն",
+    "description": "Մուտքագրեք Ձեր հաշվի հետ կապված էլ․ հասցեն",
+    "placeholder": "Մուտքագրեք ձեր էլ․ հասցեն",
+    "verify": "Հաստատել",
+    "noMailFound": "Էլ. հասցեն չի գտնվել"
+  },
+  "change_password_page": {
+    "title": "Փոխել գաղտնաբառը",
+    "description": "Դուք դուրս կգաք բոլոր սարքերից, բացի այս մեկից",
+    "rules": "Գաղտնաբառը պետք է պարունակի առնվազն 8 նիշ",
+    "newPassword": "Նոր գաղտնաբառ",
+    "continue": "Շարունակել"
+  },
+  "password_reset_page": {
+    "YourPasswordHasBeenChangedSuccessfully": "Ձեր գաղտնաբառը հաջողությամբ փոխվել է"
+  },
+  "no_connection_page": {
+    "InternetConnectionLost": "Ինտերնետ կապ չկա",
+    "PleaseCheckYourInternetConnectionAndTryAgain": "Խնդրում ենք ստուգել ձեր ինտերնետ կապը և փորձեք նորից",
+    "Refresh": "Թարմացնել"
+  },
+  "problem_page": {
+    "We'llBeBackShortly": "Կատարվում են տեխնիկական աշխատանքներ",
+    "ThanksForYourPatience": "Շնորհակալություն ձեր համբերության համար",
+    "PleaseComeBackLater": "Խնդրում ենք վերադառնալ ավելի ուշ",
+    "Refresh": "Թարմացնել"
+  },
+  "settings": {
+    "account_settings": {
+      "title": "Հաշվի կարգավորումներ",
+      "account_management": "Հաշվի կառավարում",
+      "account_confidentiality": "Հաշվի գաղտնիություն",
+      "change_password": "Անվտանգություն",
+      "saved_publications": "Պահպանված",
+      "blocked_users": "Սև ցուցակ"
+    },
+    "information_and_support": {
+      "title": "Աջակցություն",
+      "help": "Օգնություն",
+      "information": "Տեղեկատվություն",
+      "language": "Լեզու"
+    },
+    "logout": "Դուրս գալ",
+    "account_management": {
+      "personal_settings": "Անձնական տվյալներ",
+      "personal_settings_description": " Այստեղ կարող եք տեսնել ձեր հաշվի մասին տեղեկությունները և կատարել փոփոխություններ",
+      "email_address": "Էլ. հասցե",
+      "personal_information": "Անձնական տվյալներ",
+      "account_information": "Հաշվի տվյալներ",
+      "education_information": "Համալսարանական տվյալներ",
+      "change_username": "Փոխել օգտանունը"
+    },
+    "account_verification": {
+      "upload": "Ներբեռնեք դասացուցակի լուսանկար",
+      "text": "Ցույց տվեք  դասացուցակը ՝ ձեր հաշիվը նույնականացնելու համար",
+      "select": "Ընտրել ֆայլ",
+      "or": "կամ",
+      "take_photo": "Լուսանկարեք",
+      "success": "Ֆայլերը հաջողությամբ ուղարկվել են: Մեր թիմը շուտով կդիտարկի դրանք:",
+      "done": "Ձեր հայտը դիտարկվում է",
+      "verification": "Հաշվի հաստատում"
+    },
+    "personal": {
+      "cancel": "Չեղարկել",
+      "select": "Ընտրել ամսաթիվ",
+      "done": "Հաստատել",
+      "loading": "Ձեր պրոֆիլը բեռնվում է...",
+      "friends": "Ընկերներ",
+      "posts": "Փոստեր",
+      "questions": "Հարցեր",
+      "reposts": "Ռեփոստեր",
+      "drugs": "Ընկերներ",
+      "confs": "Քոնֆեր",
+      "select_date": "Ծննդյան օր"
+    },
+    "saved": {
+      "no_saved_posts": "Պահպանված գրառումներ չկան",
+      "no_saved_confs": "Պահպանված քոնֆեր չկան",
+      "no_saved_questions": "Պահպանված հարցեր չկան",
+      "no_saved_reposts": "Պահպանված վերահրապարակումներ չկան",
+      "start_saving_hint": "Սկսեք պահպանել գրառումներ, քոնֆեր, հարցեր և վերահրապարակումներ՝ դրանք այստեղ տեսնելու համար:"
+    },
+    "user_settings": {
+      "change_picture": "Փոխել լուսանկարը",
+      "name": "Անուն",
+      "surname": "Ազգանուն",
+      "date_of_birth": "Ծննդյան օր",
+      "bio": "Բիո",
+      "confirm": "Հաստատել"
+    },
+    "account_confidentiality": {
+      "account_confidentiality": "Հաշվի գաղտնիություն",
+      "who_sees_my_personal_info": "Ով կարող է տեսնել իմ անձնական տվյալները",
+      "profile_visibility": "Պրոֆիլի տեսանելիություն",
+      "who_can_see_my_friends": "Ով կարող է տեսնել իմ ընկերներին",
+      "who_can_see_my_posts": "Ով կարող է տեսնել իմ փոստերը",
+      "who_can_see_my_questions": "Ով կարող է տեսնել իմ հարցերը",
+      "options": {
+        "public": "Բոլորը",
+        "friends": "Ընկերները",
+        "only_me": "Միայն ես"
+      }
+    },
+    "education_information": {
+      "university": "Համալսարան"
+    },
+    "change_username": "Օգտանանուն",
+    "change_username_description": "Փոխեք ձեր անունը ցանկացած ժամանակ և անհատականացրեք ձեր հաշիվը",
+    "change": "Փոխել",
+    "change_password": {
+      "password_settings": "Անվտանգություն",
+      "password_settings_description": "Փոխեք գաղտնաբառը և մուտքի տվյալները",
+      "change_password": "Փոխել գաղտնաբառը",
+      "deactivate_account": "Սառեցնել հաշիվը",
+      "delete_account": "Ջնջել հաշիվը",
+      "change_password_description1": "Դուք դուրս կգաք բոլոր սարքերից, բացի այս մեկից",
+      "change_password_description2": "Գաղտնաբառը պետք է պարունակի առնվազն 6 նիշ",
+      "current_password": "Ընթացիկ գաղտնաբառ",
+      "new_password": "Նոր գաղտնաբառ",
+      "confirm_password": "Հաստատել գաղտնաբառը",
+            "type_password": "Գրել գաղտնաբառը",
+      "password_mismatch_message": "Նոր գաղտնաբառը և հաստատումը չեն համընկնում",
+      "same_as_current_error": "Նոր գաղտնաբառը պետք է տարբերվի ընթացիկ գաղտնաբառից"
+    },
+    "delete_account": {
+      "delete_huddle_account": "Ջնջել ձեր Huddle հաշիվը",
+      "delete_account_description1": "Հաշվի ջնջումը մշտական է: Ձեր Huddle հաշիվը այլևս հասանելի չի լինի և դրա տվյալները կջնջվեն: Եթե պարզապես ցանկանում եք ընդմիջում վերցնել, ժամանակավորապես սառեցրեք ձեր հաշիվը:",
+      "delete_account_description2": "Մենք ցավում ենք, հեռանում եք: Բայց մինչայդ, խնդրում ենք կիսվեք, թե ինչու եք ջնջում ձեր Huddle հաշիվը:",
+      "too_distracting": "Շատ եմ շեղվում",
+      "privacy_concerns": "Գաղտնիության հարցեր",
+      "can't_find_people": "Չեմ կարող գտնել ընկերներ",
+      "what_i_have_joined": "Չգտա այն ինչի համար միացել էի",
+      "technical_problem": "Հաճախակի տեխնիկական խնդիրներ",
+      "graduated": "Համալսարանն ավարտել եմ",
+      "anther_reason": "Այլ",
+      "continue": "Շարունակել",
+      "cancel": "Չեղարկել",
+      "confirm_deletion": "Խնդրում ենք մուտքագրել ձեր գաղտնաբառը  հաստատելու համար",
+      "password": "Գաղտնաբառ",
+      "delete_account": "Ջնջել հաշիվը",
+      "modal_description": "Այս գործողությունը մշտապես կջնջի ձեր հաշիվը և բոլոր  տվյալները: Սա չի կարող վերականգնել",
+      "delete": "Ջնջել"
+    },
+    "deactivate_account": {
+      "deactivate_huddle_account": "Սառեցնել ձեր Huddle հաշիվը",
+      "deactivate_account_description": "Սառեցումը ժամանակավոր է: Ձեր հաշիվը կսառեցվի և այլևս չի լինի տեսանելի Huddle-ում: Ընտրեք սառեցման պատճառը:",
+      "too_distracting": "Շատ եմ շեղվում",
+      "privacy_concerns": "Գաղտնիության հարցեր",
+      "can't_find_people": "Չեմ կարող գտնել ընկերներ",
+      "what_i_have_joined": "Չգտա այն ինչի համար միացել էի",
+      "technical_problem": "Հաճախակի տեխնիկական խնդիրներ",
+      "exam_season": "Քննական շրջանն է",
+      "another_reason": "Այլ",
+      "second_question": "Քանի օր եք ցանկանում սառեցնել ձեր \nհաշիվը:",
+      "deactivate": "Սառեցնել",
+      "after_deactivation": "Ընտրած օրվանից հետո, ձեր հաշիվը ավտոմատ կերպով կվերականգնվի"
+    },
+    "block": {
+      "unblock": "Ապաարգելափակել",
+      "noUsers": "Արգելափակված օգտատերեր չկան",
+      "unblockUser": "Ապաարգելափակել օգտատերերին",
+      "unblockUserDescription": "Ապաարգելափակելուց հետո, օգտատերը կարողանալու է \nուղարկել ձեզ հաղորդագրություններ և տեսնել \nձեր բովանդակությունը:",
+      "cancel": "Չեղարկել"
+    },
+    "help": {
+      "faq": "ՀՏՀ",
+      "how_to_use": "Ինչպե՞ս օգտագործել",
+      "contact_us": "Կապ մեզ հետ",
+      "privacy_policy": "Գաղտնիության քաղաքականություն",
+      "user_agreement": "Օգտագործողի համաձայնագիր",
+      "about_us": "Մեր մասին",
+      "report_problem": "Բողոքել"
+    },
+    "faq": {
+      "why_student_email": "Ինչո՞ւ է հավելվածը պահանջում իմ ուսանողական էլ. հասցեն:",
+      "why_student_email_answer": "Մենք պահանջում ենք ձեր ուսանողական էլ. հասցեն, որպեսզի հաստատենք ձեր կարգավիճակը որպես համալսարանի ուսանող: Մի անհանգստացեք, ձեր էլ. հասցեն օգտագործվում է միայն հաստատման նպատակներով և չի պահպանվում կամ պահպանվում մեր համակարգում հաստատման գործընթացը ավարտելուց հետո: Սա օգնում է մեզ պահպանել անվտանգ և իսկական միջավայր բոլոր օգտվողների համար.. \n",
+      "how_my_data_protected": "Ինչպե՞ս է պաշտպանվում իմ տվյալները:",
+      "how_my_data_protected_answer": "Ինչպես նշված է մեր Գաղտնիության քաղաքականությունում, ձեր անձնական տվյալները երբեք չեն կիսվում երրորդ կողմերի հետ և պաշտպանվում են մեր SRE թիմի կողմից մշակված նորարարական լուծումներով: Huddle-ը հանձնառու է պահպանել գաղտնիությունը և անվտանգությունը, հետևաբար, ապահովելով, որ Conf ռեժիմում արված խոստումները մնան լիովին գաղտնի՝ նույնիսկ մեզանից:\n",
+      "how_i_report": "Ինչպե՞ս կարող եմ հաղորդել անընդունելի բովանդակության կամ օգտվողների մասին:\n",
+      "how_i_report_answer": "Եթե դուք հանդիպեք անընդունելի կամ վնասակար հրապարակման կամ փոխհարաբերության, խնդրում ենք անմիջապես հաղորդել այն: Դուք կարող եք կամ տրամադրել ապացույց, ուղարկելով այն մեր Huddle Support թիմին, կամ պարզապես սեղմել հրապարակման աջ եզրին գտնվող երեք կետերը և ընտրել \"Հայտարարել\" տարբերակը: Ձեր զգոնությունը օգնում է մեզ պահպանել անվտանգ և հարգալից համայնք:\n"
+    },
+    "contact_us": {
+      "customer_support": "Հաճախորդների աջակցություն",
+      "social_media": "Սոցիալական ցանցեր",
+      "email": "Էլ. հասցե",
+      "telegram": "Telegram"
+    },
+    "how_to_use": {
+        "title1": "Conf ռեժիմ",
+        "description1": "Գրեք անանուն՝ առանց որևէ վախի, ձեր ինքնությունը բոլորից թաքնված է",
+        "title2": "Ֆիլտր",
+        "description2": "Ընտրեք ցանկալի կատեգորիան՝ որտեղից ցանկանում եք տեսնել հրապարակումները",
+        "title3": "Միություն",
+        "description3": "Ստեղծեք համակողմանի կապ ձեր ընկերների հետ՝ միասին տեղեկատվության և հաղորդակցման համար",
+        "title4": "Ավելացնել Փոստ",
+        "description4": "Ստեղծեք հրապարակումներ չորս ռեժիմներով՝ Հարց, Գաղտնիք, Իրադարձություն, Առաջարկ եւ սովորական՝ փոխազդեցության տարբեր նպատակների համար",
+        "title5": "Ծանուցումներ",
+        "description5": "Ստացեք ծանուցումներ վերջին փոխազդեցությունների և կարևոր թարմացումների մասին",
+        "title6": "Հաստատված պատասխան",
+        "description6": "Պատասխաններ ստանալուց հետո կարող եք հաստատել այն պատասխանը, որը կարծում եք ճիշտ է"
+      },
+    "report_problem": {
+      "title": "Հաղորդեք ձեր Huddle-ում հանդիպած խնդիրների մասին. Մեր թիմը շուտով կապ կհաստատի ձեզ հետ",
+      "label": "Խնդրի էությունը",
+      "placeholder": "Ընտրեք խնդիրը",
+      "cant_form_unions": "Չի ստացվում ընկերանալ",
+      "post_models": "Հրապարակման ռեժիմները խափանված են",
+      "app_slow": "Հավելվածը դանդաղ է աշխատում",
+      "other": "Այլ",
+      "report": "Հաղորդել",
+      "type_your_report": "Նկարագրել",
+      "success": "Ձեր զեկույցը հաջողությամբ ուղարկվել է"
+    },
+    "logOut": {
+      "logOut": "Դուրս գալ",
+      "logOutFromAccount": "Դուրս գալ հաշիվից",
+      "logOutDescription": "Վստահ՞ եք, որ ցանկանում եք դուրս գալ",
+      "cancel": "Չեղարկել"
+    },
+    "personal_information_page": {
+      "title": "Անձնական տվյալներ",
+      "name": "Անուն",
+      "surname": "Ազգանուն",
+      "nameIsRequired": "Անունը պարտադիր է",
+      "surnameIsRequired": "Ազգանունը պարտադիր է",
+      "dateOfBirth": "Ծննդյան օր",
+      "continue": "Շարունակել"
+    },
+    "account_information_page": {
+      "title": "Հաշվի տվյալներ",
+      "username": "Օգտանուն",
+      "password": "Գաղտնաբառ",
+      "confirmPassword": "Հաստատեք գաղտնաբառը",
+      "usernameIsRequired": "Օգտանունը պարտադիր է",
+      "usernameTaken": "· Օգտանունը արդեն զբաղված է",
+      "usernameFormat": "· Օգտանունը կարող է պարունակել միայն փոքրատառեր, թվեր և ընդգծումներ",
+      "passwordMinLength": "· Պետք է լինի առնվազն 8 նիշ",
+      "passwordDigit": "· Օգտագործեք առնվազն մեկ թիվ (0-9)",
+      "passwordSpecial": "· Օգտագործեք առնվազն մեկ հատուկ նիշ (@#$%?&!(),./)",
+      "passwordCase": "· Օգտագործեք փոքրատառեր և մեծատառեր (a-Z)",
+      "passwordsDoNotMatch": "· Գաղտնաբառերը չեն համընկնում",
+      "continue": "Շարունակել",
+      "passwordSuccess": "Ամեն ինչ ճիշտ է",
+      "confirmPasswordSuccess": "Նոր գաղտնաբառը և հաստատումն համընկնում են"
+    },
+    "education_page": {
+      "title": "Կրթություն",
+      "university": "Համալսարան",
+      "levelOfEducation": "Կրթության աստիճան",
+      "yearOfGraduation": "Կուրս",
+      "faculty": "Ֆակուլտետ",
+      "speciality": "Մասնագիտություն",
+      "bachelor": "Բակալավր",
+      "master": "Մագիստրատ",
+      "phd": "ՓՀԴ"
+    },
+    "profile_image_page": {
+      "skip": "Բաց թողնել",
+      "welcome": "Բարի գալուստ",
+      "youAreAllSet": "Ամեն ինչ պատրաստ է!",
+      "takeAMinuteToUploadYourProfilePoto": "Մի րոպե՝ պրոֆիլի լուսանկար ներբեռնելու համար"
+    },
+    "forgot_password_page": {
+      "title": "Մուտքագրեք Ձեր էլ․ հասցեն",
+      "description": "Մուտքագրեք Ձեր հաշվի հետ կապված էլ․ հասցեն",
+      "placeholder": "Մուտքագրեք ձեր էլ․ հասցեն",
+      "verify": "Հաստատել"
+    },
+    "change_password_page": {
+      "title": "Փոխել գաղտնաբառը",
+      "description": "Դուք դուրս կգաք բոլոր սարքերից, բացի այս մեկից",
+      "rules": "Գաղտնաբառը պետք է պարունակի առնվազն 8 նիշ",
+      "newPassword": "Նոր գաղտնաբառ",
+      "continue": "Շարունակել"
+    },
+    "password_reset_page": {
+      "YourPasswordHasBeenChangedSuccessfully": "Ձեր գաղտնաբառը հաջողությամբ փոխվել է"
+    },
+    "no_connection_page": {
+      "InternetConnectionLost": "Ինտերնետ կապ չկա",
+      "PleaseCheckYourInternetConnectionAndTryAgain": "Խնդրում ենք ստուգել ձեր ինտերնետ կապը և փորձեք նորից",
+      "Refresh": "Թարմացնել"
+    },
+    "problem_page": {
+      "We'llBeBackShortly": "Կարճ ժամանակում կվերադառնանք",
+      "ThanksForYourPatience": "Շնորհակալություն ձեր համբերության համար",
+      "PleaseComeBackLater": "Խնդրում ենք վերադառնալ ավելի ուշ",
+      "Refresh": "Թարմացնել"
+    },
+    "settings": {
+      "account_settings": {
+        "title": "Հաշվի կարգավորումներ",
+        "account_management": "Հաշվի կառավարում",
+        "account_confidentiality": "Հաշվի գաղտնիություն",
+        "change_password": "Փոխել գաղտնաբառը",
+        "saved_publications": "Պահված հրապարակումներ",
+        "blocked_users": "Սև ցուցակ"
+      },
+      "information_and_support": {
+        "title": "Տեղեկատվություն և աջակցություն",
+        "help": "Օգնություն",
+        "information": "Տեղեկատվություն",
+        "language": "Լեզու"
+      },
+      "logout": "Դուրս գալ",
+      "account_management": {
+        "personal_settings": "Անձնական տվյալներ",
+        "personal_settings_description": "Տեսեք ձեր հաշվի մասին տեղեկությունները և կատարեք փոփոխություններ",
+        "email_address": "Էլ. հասցե",
+        "personal_information": "Անձնական տվյալներ",
+        "account_information": "Հաշվի տվյալներ",
+        "education_information": "Կրթական տվյալներ",
+        "change_username": "Փոխել օգտանունը"
+      },
+      "user_settings": {
+        "change_picture": "Փոխել լուսանկարը",
+        "name": "Անուն",
+        "surname": "Ազգանուն",
+        "date_of_birth": "Ծննդյան օր",
+        "bio": "Բիո",
+        "confirm": "Հաստատել"
+      },
+      "account_confidentiality": {
+        "account_confidentiality": "Հաշվի գաղտնիություն",
+        "who_sees_my_personal_info": "Ով կարող է տեսնել իմ անձնական տվյալները?",
+        "profile_visibility": "Պրոֆիլի տեսանելիություն",
+        "who_can_see_my_friends": "Ով կարող է տեսնել իմ ընկերներին?",
+        "who_can_see_my_posts": "Ով կարող է տեսնել իմ հրապարակումները?",
+        "who_can_see_my_questions": "Ով կարող է տեսնել իմ հարցերը?",
+        "who_can_see_mt_unions": "Ով կարող է տեսնել իմ Միությունները?",
+        "who_can_tag_me": "Ով կարող է նշել ինձ?",
+        "who_can_send_me_message": "Ով կարող է ուղարկել ինձ հաղորդագիր",
+        "who_can_interact_me_with_my_posts": "Ով կարող է փոխազդել իմ հրապարակումների հետ?",
+        "options": {
+          "public": "Բոլորին",
+          "friends": "Ընկերներ",
+          "only_me": "Միայն ես"
+        }
+      },
+      "education_information": {
+        "university": "Համալսարան"
+      },
+      "change_username": "Փոխել օգտանունը",
+      "change_username_description": "Փոխեք ձեր օգտանունը ցանկացած ժամանակ և անհատականացրեք ձեր հաշիվը",
+      "change": "Փոխել",
+      "change_password": {
+        "password_settings": "Գաղտնաբառի կարգավորումներ",
+        "password_settings_description": "Կառավարեք գաղտնաբառերը և մուտքի կարգավորումները",
+        "change_password": "Փոխել գաղտնաբառը",
+        "deactivate_account": "Սառեցնել հաշիվը",
+        "delete_account": "Ջնջել հաշիվը",
+        "change_password_description1": "Դուք դուրս կգաք բոլոր սարքերից, բացի այս մեկից",
+        "change_password_description2": "Գաղտնաբառը պետք է պարունակի առնվազն 6 նիշ",
+        "current_password": "Ընթացիկ գաղտնաբառ",
+        "new_password": "Նոր գաղտնաբառ",
+        "confirm_password": "Հաստատել գաղտնաբառը",
+        "type_password": "Մուտքագրեք գաղտնաբառը",
+        "password_mismatch_message": "Նոր գաղտնաբառը և հաստատումը չեն համընկնում"
+      },
+      "delete_account": {
+        "delete_huddle_account": "Ջնջել ձեր Huddle հաշիվը",
+        "delete_account_description1": "Հաշվի ջնջումը մշտական է: Ձեր Huddle հաշիվը այլևս հասանելի չի լինի և դրա տվյալները կջնջվեն: Եթե պարզապես ցանկանում եք ընդմիջում վերցնել, ժամանակավորապես սառեցրեք ձեր հաշիվը:",
+        "delete_account_description2": "Մենք λավում ենք, որ հեռանում եք: Բայց մինչ այս, խնդրում ենք կիսվեք, թե ինչու եք ջնջում ձեր Huddle հաշիվը:",
+        "too_distracting": "Շատ է շեղում",
+        "privacy_concerns": "Գաղտնիության խնդիրներ",
+        "can't_find_people": "Չեմ կարող գտնել մարդկանց",
+        "what_i_have_joined": "Չգտա այն ինչի համար միացա",
+        "technical_problem": "Տեխնիկական խնդիր",
+        "graduated": "Ավարտել եմ",
+        "anther_reason": "Այլ պատճառ",
+        "continue": "Շարունակել",
+        "cancel": "Չեղարկել",
+        "confirm_deletion": "Խնդրում ենք մուտքագրել ձեր գաղտնաբառը հաստատելու համար",
+        "password": "Գաղտնաբառ",
+        "delete_account": "Ջնջել հաշիվը",
+        "modal_description": "Այս գործողությունը մշտապես կջնջի ձեր հաշիվը և բոլոր տվյալները։ Դա չի կարող վերականգնվել",
+        "delete": "Ջնջել",
+        "enter_password": "Մուտքագրեք գաղտնաբառը"
+      },
+      "deactivate_account": {
+        "deactivate_huddle_account": "Սառեցնել ձեր Huddle հաշիվը",
+        "deactivate_account_description": "Սառեցումը ժամանակավոր է: Ձեր հաշիվը կդադարեցվի և այլևս չի լինի տեսանելի Huddle-ում: Ընտրեք պատճառը:",
+        "too_distracting": "Շատ է շեղում",
+        "privacy_concerns": "Գաղտնիության խնդիրներ",
+        "can't_find_people": "Չեմ կարող գտնել մարդկանց",
+        "what_i_have_joined": "Չգտա այն ինչի համար միացա",
+        "technical_problem": "Տեխնիկական խնդիր",
+        "exam_season": "Քննաշրջան է",
+        "another_reason": "Այլ",
+        "second_question": "Քանի օր ցանկանում եք սառեցնել ձեր հաշիվը?",
+        "deactivate": "Սառեցնել",
+        "after_deactivation": "Ընտրված օրվանից հետո ձեր հաշիվը ավտոմատ կերպով կվերականգնվի"
+      },
+      "block": {
+        "unblock": "Ապաարգելափակել",
+        "noUsers": "Արգելափակված օգտատերեր չկան",
+        "unblockUser": "Ապաարգելափակել օգտատիրոջ",
+        "unblockUserDescription": "Ապաարգելափակելուց հետո օգտատերը կարողանա ուղարկել ձեզ հաղորդագրություններ և տեսնել ձեր բովանդակությունը.",
+        "cancel": "Չեղարկել"
+      },
+      "help": {
+        "faq": "ՀՏՀ",
+        "how_to_use": "Ինչպես օգտագործել?",
+        "contact_us": "Կապ մեզ հետ",
+        "privacy_policy": "Գաղտնիության քաղաքականություն",
+        "user_agreement": "Օգտագործողի համաձայնագիր",
+        "about_us": "Մեր մասին",
+        "report_problem": "Բողոքել"
+      },
+      "faq": {
+        "why_student_email": "Ինչո՞ւ է հավելվածը պահանջում իմ ուսանողական էլ. հասցեն?",
+        "why_student_email_answer": "Մենք պահանջում ենք ձեր ուսանողական էլ. հասցեն, որպեսզի հաստատենք ձեր կարգավիճակը որպես համալսարանի ուսանող: Ձեր էլ. հասցեն օգտագործվում է միայն հաստատման նպատակներով և չի պահպանվում հաստատումից հետո.",
+        "how_my_data_protected": "Ինչպե՞ս է պաշտպանվում իմ տվյալները?",
+        "how_my_data_protected_answer": "Ինչպես նշված է մեր Գաղտնիության πολιիկայում, ձեր անձնական տվյալները երբեք չեն կիսվում երրորդ կողմերի հետ և պաշտպանվում են մեր SRE թիմի կողմից մշակված լուծումներով.",
+        "how_i_report": "Ինչպե՞ս կարող եմ հաղորդել անընդունելի բովանդակության կամ օգտվողների մասին?",
+        "how_i_report_answer": "Եթե դուք հանդիպեք անընդունելի կամ վնասակար հրապարակման կամ փոխհարաբերության, խնդրում ենք անմիջապես հաղորդել այն՝ օգտագործելով մեր աջակցման թիմին կամ հրապարակման ընտրացանկի Հայտարարել տարբերակը."
+      },
+      "contact_us": {
+        "customer_support": "Հաճախորդների աջակցություն",
+        "social_media": "Սոցիալական ցանցեր",
+        "email": "Էլ. հասցե",
+        "telegram": "Telegram"
+      },
+      "how_to_use": {
+        "title1": "Conf ռեժիմ",
+        "description1": "Գրեք անանուն՝ առանց վախի, ձեր ինքնությունը թաքնված է",
+        "title2": "Ֆիլտր",
+        "description2": "Ընտրեք ցանկալի կատեգորիան՝ որտեղից ցանկանում եք տեսնել հրապարակումները",
+        "title3": "Միություն",
+        "description3": "Կապն ուժեղացրեք ձեր ընկերների հետ",
+        "title4": "Ավելացնել հրապարակում",
+        "description4": "Ստեղծեք հրապարակումներ տարբեր ռեժիմներով՝ Հարց, Գաղտնիք, Իրադարձություն, Առաջարկ և սովորական",
+        "title5": "Ծանուցումներ",
+        "description5": "Ստացեք ծանուցումներ վերջին գործողությունների մասին",
+        "title6": "Հաստատված պատասխան",
+        "description6": "Պատասխանների ստացումից հետո կարող եք հաստատել ճիշտ պատասխանը"
+      },
+      "report_problem": {
+        "title": "Հաղորդեք խնդիրը, մենք շուտով կապ կհաստատենք",
+        "label": "Խնդրի էությունը",
+        "placeholder": "Ընտրեք խնդիրը",
+        "cant_form_unions": "Չի ստացվում միավորներ ստեղծել",
+        "post_models": "Հրապարակման ռեժիմները չեն գործում",
+        "app_slow": "Հավելվածը դանդաղ է աշխատում",
+        "other": "Այլ",
+        "report": "Հաղորդել",
+        "type_your_report": "Մուտքագրեք ձեր զեկույցը",
+        "success": "Ձեր զեկույցը հաջողությամբ ուղարկվել է"
+      },
+      "logOut": {
+        "logOut": "Դուրս գալ",
+        "logOutFromAccount": "Դուրս գալ հաշիվից",
+        "logOutDescription": "Վստահ՞ եք, որ ցանկանում եք դուրս գալ",
+        "cancel": "Չեղարկել"
+      }
+    },
+    "post": {
+      "showMore": "Ավելին",
+      "showLess": "Փակել",
+      "justNow": "Քիչ առաջ",
+      "minuteAgo": "1ր առաջ",
+      "minutesAgo": "ր առաջ",
+      "hourAgo": "ժ առաջ",
+      "hoursAgo": "ժ առաջ",
+      "dayAgo": "օր առաջ",
+      "daysAgo": "օր առաջ",
+      "weekAgo": "1շ առաջ",
+      "weeksAgo": "շ առաջ",
+      "monthAgo": "ա առաջ",
+      "monthsAgo": "ա առաջ",
+      "yearAgo": "տ առաջ",
+      "yearsAgo": "տ առաջ",
+      "new": "Նոր",
+      "today": "Այսօր",
+      "yesterday": "Երեկ",
+      "last_seven_days": "Վերջին 7 օրվա ընթացքում",
+      "earlier": "Նախկինում",
+      "noNotifications": "Ծանուցումներ չկան"
+    },
+    "feed_options": {
+      "save": "Պահպանել",
+      "share": "Կիսվել",
+      "report": "Բողոքել",
+      "delete": "Ջնջել"
+    },
+    "likes_bottom_sheet": {
+      "title": "Լայքեր"
+    },
+    "comments_bottom_sheet": {
+      "title": "Մենկնաբանություններ",
+      "noComments": "Մենկնաբանություններ չկան",
+      "writeAComment": "Գրեք ձեր մենկնաբանությունը..."
+    }
+  },
+  "answers_bottom_sheet": {
+    "title": "Պատասխաններ",
+    "noAnswers": "Պատասխաններ չկան",
+    "reply": "Պատասխանել պատասխանին",
+    "typeReply": "Գրեք ձեր պատասխանը...",
+    "moreReplies": "Այլ պատասխաններ",
+    "loading": "Բեռնում..."
+  },
+  "comment_actions": {
+    "edit": "Փոփոխել",
+    "delete": "Ջնջել"
+  },
+  "giphy": {
+    "choose_gif": "Ընտրեք GIF",
+    "choose_sticker": "Ընտրեք սթիքեր",
+    "gifs": "GIF",
+    "stickers": "Սթիքեր",
+    "search_gifs": "Փնտրել GIF...",
+    "search_stickers": "Փնտրել սթիքեր...",
+    "results_for": "Արդյունքներ",
+    "trending_gifs": "Թրենդային",
+    "trending_stickers": "Թրենդային",
+    "loading_gifs": "Բեռնում GIF...",
+    "loading_stickers": "Բեռնում սթիքերներ...",
+    "no_gifs_found": "GIF-եր չեն գտնվել ձեր փնտրմանը համար",
+    "no_stickers_found": "Սթիքերներ չեն գտնվել ձեր փնտրմանը համար",
+    "no_gifs_available": "GIF-եր հասանելի չեն",
+    "no_stickers_available": "Սթիքերներ հասանելի չեն"
+  },
+  "network": {
+    "network": "Ցանց",
+    "network1": "Ընկերներ"
+
+  },
+  "update": {
+    "title": "ՆՈՐ ԹԱՐՄԱՑՈՒՄ Է ՀԱՍԱՆԵԼԻ",
+    "subtitle": "Թարմացրեք ձեր հավելվածը վերջին տարբերակին",
+    "updateButton": "Թարմացնել հիմա",
+    "notNowButton": "Ոչ հիմա"
+  },
+  "conf_post": {
+    "post": "Փոստ",
+    "edit": "Փոփոխել",
+    "placeholder": "Կիսվեք ձեր մտքերով...",
+    "camera": "Խցիկ",
+    "gallery": "Պատկերասրահ",
+    "questions": "Գրիր հարցերդ․․․․",
+    "title": "Գրիր վերնագիրը․․․․",
+    "video": "Վիդեո"
+  },
+  "edit": {
+    "edit": "Փոփոխել",
+    "edit_profile": "Փոփոխել պրոֆիլը"
+  },
+  "media": {
+    "no": "Մեդիա ֆայլեր չկան",
+    "set_as_main_picture": "Դարձնել հիմնական նկար",
+    "delete": "Ջնջել",
+    "no_actions": "Այլ գործողություններ չկան (անհայտ լուսանկար ID)"
+  },
+  "friends": {
+    "want": "Ուզում են ընկերանալ",
+    "joke": "Դեռ ընկերանալու հայտեր չկան",
+    "requests": "Հայտեր",
+    "cancel": "Չեղարկել",
+    "unfriend": "Ջնջել ընկերներից",
+    "sent": "Հայտը ուղարկված է"
+  },
+  "preview": "Դիտել",
+  "maybe": "Գուցե  ճանաչեք",
+  "see_all": " Դիտել բոլորը",
+  "see_less": "Փակել",
+  "whatisnew": "Նորություն կա՞",
+  "vote": "Քվե",
+  "unknown_user": "Անանուն",
+  "blockUser": {
+    "header": "Ձեր արգելափակումից հետո օգտատերը չի կարող",
+    "cantMessage": "Ձեզ հաղորդագրություններ ուղարկել",
+    "cantFind": "Գտեք ձեր պրոֆիլը և բովանդակությունը Huddle-ում",
+    "noNotification": "Օգտատերը չի ստանա ծանուցում այն ​​մասին, որ դուք նրան արգելափակել եք",
+    "canUnblock": "Դուք կարող եք արգելափակել օգտատիրոջը ցանկացած պահի կարգավորումների բաժնում",
+    "wantToBlock": "Ցանկանո՞ւմ եք արգելափակել",
+    "blockButton": "Արգելափակել"
+  },
+  "blockedUser": {
+    "header": "Դուք արգելափակել եք այս օգտատիրոջը: Նա չի կարող",
+    "cantMessage": "Ձեզ հաղորդագրություններ ուղարկել",
+    "cantFind": "Գտնել ձեր պրոֆիլը և բովանդակությունը Huddle-ում",
+    "noNotification": "Օգտատերը չստացավ ծանուցում, որ դուք նրան արգելափակել եք",
+    "canUnblock": "Դուք կարող եք ապաարգելափակել այս օգտատիրոջը ցանկացած ժամանակ",
+    "unblockButton": "Ապաարգելափակել",
+    "unblockConfirm": "Ապաարգելափակե՞լ {{firstName}} {{lastName}}-ին:",
+    "unblockDescription": "Ապաարգելափակելուց հետո այս օգտատերը կկարողանա ձեզ հաղորդագրություններ ուղարկել և տեսնել ձեր բովանդակությունը:"
+  },
+  "not_found": "հրապարակումը չի գտնվել",
+  "sorry": "Հավանաբար այն ջնջվել է",
+  "loading": "Բեռնում...",
+  "friend": "Ընկերներ",
+  "view_answers": "Դիտել պատասխանները",
+  "question": "Հարց",
+  "report": "Բողոքել",
+  "why": "Նշեք բողոքի պատճառը",
+  "describe": "Նկարագրեք խնդիրը",
+  "details": "Նկարագրություն խնդրի մասին",
+  "halal": "Ձեր բողոքը հաջողությամբ ուղարկվել է",
+  "thanksForHelping": "Շնորհակալություն, որ օգնում եք մեզ բարելավել մեր բովանդակությունը",
+  "reporting": {
+    "confirm": "Ինչու՞ եք ցանկանում բողոքել:",
+    "option_1": "Չեմ հավանում",
+    "option_2": "Սպամ է",
+    "option_3": "Կեղծ ինֆորմացիյա",
+    "option_4": "Խարդախություն",
+    "option_5": "Իրավունքների խախտում",
+    "option_6": "Թմրանյութերի վաճառք",
+    "option_7": "Այլ"
+  },
+  "verification": {
+    "title": "Հաստատում",
+    "pending_description": "Ձեր հայտը դիտարկվում է: Մենք կտեղեկացնենք ձեզ, երբ գործընթացը ավարտվի:",
+    "not_verified_description": "Այս գործառույթից օգտվելու համար խնդրում ենք հաստատել ձեր հաշիվը:",
+    "got_it": "Հասկանալի է",
+    "verify_now": "Հաստատել հիմա"
+  },
+  "share": "Կիսվել",
+  "answer_actions": {
+    "report": "Բողոքել",
+    "share": "Կիսվել",
+    "delete": "Ջնջել"
+  },
+  "add": {
+    "post": "Հրապարակել",
+    "question": "Հարցնել",
+    "conf": "Քոնֆ"
+  },
+  "answer_icons": {
+    "report": "Բողոքել",
+    "share": "Կիսվել",
+    "delete": "Ջնջել",
+    "block_user": "Արգելափակել"
+  },
+  "button": {
+    "submit": "Հաստատել",
+    "reupload": "Վերբեռնել",
+    "choose": "Ընտրել պատկերասրահից",
+    "share_profile": "Կիսվել պրոֆիլով",
+    "copy_link": "Պատճենել հղումը",
+    "accept": "Հաստատել",
+    "decline": "Մերժել",
+    "accepted": "Հաստատված",
+    "add": "Ավելացնել",
+    "cancel": "Չեղարկել"
+  },
+  "save": "Պահպանել",
+  "feed": "Փոստեր",
+  "conf": "Քոնֆեր",
+  "repost": "Վերահրապարակել",
+  "reposted": "Վերահրապարակել",
+  "content": "Կիսվեք մտքերով...",
+  "View more replies": "Ավելին",
+  "edit_question": "Վերաձևակերպել",
+  "edit_title": "Վերնագիր",
+  "edit_conf": "Փոփոխել կոնֆը",
+  "edit_harc": "Հարց",
+  "edit_post": "Փոփոխել փոստը",
+  "add_conf": "Գրել կոնֆ",
+  "search": "Որոնել",
+  "seeAll": "Ավելին",
+  "seeLess": "Փակել",
+  "notifications": "Ծանուցումներ",
+  "blocked": "Սև ցուցակ",
+  "help":"Օգնություն",
+  "information":"Տեղեկատվություն",
+  "language":"Լեզու",
+  "report_problem":"Հաղորդել խնդրի մասին",
+  "how_to_use":"Ինչպե՞ս օգտագործել",
+  "contact_us":"Կապ մեզ հետ",
+    "delete_account":"Ջնջել հաշիվը",
+  "deactivate_account":"Սառեցում",
+  "addFriend": "Ընկերանալ",
+  "unfriend":"Հեռացնել ընկերներից",
+  "noRepostsYet":"Դեռևս ռեփոստեր չկան",
+  "noPostsYet":"Դեռևս փոստեր չկան",
+  "noQuestionsYet":"Դեռևս հարցեր չկան",
+  "no_posts_yet": "Դեռևս գրառումներ չկան",
+  "no_posts_found": "Առաջարկված գրառումներ չկան",
+  "no_questions_yet": "Դեռևս հարցեր չկան",
+  "no_reposts_yet": "Դեռևս վերահրապարակումներ չկան",
+  "text_limits": {
+    "characters": "Նիշեր",
+    "lines": "Տողեր"
+  },
+  "account_verification":"Հաշվի հաստատում",
+  "back": "Հետ ",
+  "info_bottom_sheet": {
+    "title": "Տեղեկատվություն",
+    "university": "Համալսարան",
+    "faculty": "Ֆակուլտետ",
+    "learning_program": "Ծրագիր",
+    "degree": "Աստիճան",
+    "bod": "Ծննդյան օր"
+  },
+  "copied": "Պատճենվել է",
+  "fail_to_copy": "Պատճենելն անհնար է",
+  "illegal_words": {
+    "title": "Բովանդակության նախազգուշացում",
+    "description": "Ձեր գրառումը պարունակում է անթույլատրելի բառեր, որոնք արգելված են:",
+    "button": "Հասկանալի"
+  }
+}

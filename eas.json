@@ -1,0 +1,69 @@
+{
+  "cli": {
+    "version": ">= 10.2.4",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "preview": {
+      "environment": "development",
+      "android": {
+        "buildType": "apk",
+        "resourceClass": "large",
+        "gradleCommand": ":app:assembleRelease",
+        "autoIncrement": false
+      },
+      "ios": {
+        "autoIncrement": false
+      },
+      "env": {
+        "NODE_ENV": "production"
+      }
+    },
+    "production": {
+      "environment": "production",
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "ios": {
+        "autoIncrement": false
+      },
+      "env": {
+        "NODE_ENV": "production"
+      }
+    },
+    "development": {
+      "environment": "development",
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "ios": {
+        "autoIncrement": false
+      },
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "android": {
+        "serviceAccountKeyPath": "./service-account-key.json",
+        "track": "production"
+      },
+      "ios": {
+        "ascAppId": "6667103350",
+        "appleTeamId": "QUH56D2Q4B"
+      }
+    },
+    "development": {
+      "android": {
+        "serviceAccountKeyPath": "./service-account-key.json",
+        "track": "internal"
+      },
+      "ios": {
+        "ascAppId": "6667103350",
+        "appleTeamId": "QUH56D2Q4B"
+      }
+    }
+  }
+}

@@ -1,0 +1,364 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+    # inputs:
+    #   branch:
+    #     description: 'Branch to build from'
+    #     required: true
+    #     default: 'main'
+    #     type: string
+    #   build_type:
+    #     description: 'Build type'
+    #     required: true
+    #     default: 'release'
+    #     type: choice
+    #     options:
+    #       - release
+    #       - debug
+    #   clean_build:
+    #     description: 'Clean build (clears cache)'
+    #     required: false
+    #     default: false
+    #     type: boolean
+
+env:
+  NODE_ENV: production
+  JAVA_TOOL_OPTIONS: '-Dfile.encoding=UTF-8'
+  GRADLE_OPTS: '-Dorg.gradle.daemon=true -Dorg.gradle.parallel=true -Dorg.gradle.jvmargs="-Xmx20g -XX:MaxMetaspaceSize=4g -XX:+UseG1GC -XX:+UseStringDeduplication -XX:MaxGCPauseMillis=100 -XX:G1HeapRegionSize=32m" -Dorg.gradle.workers.max=8 -Dorg.gradle.caching=true -Dorg.gradle.configureondemand=true'
+  YARN_NETWORK_TIMEOUT: 300000
+  NODE_OPTIONS: '--max-old-space-size=8192'
+  GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+  GCP_VM_NAME: ${{ secrets.GCP_VM_NAME }}
+  GCP_VM_ZONE: ${{ secrets.GCP_VM_ZONE }}
+
+jobs:
+  start-vm:
+    runs-on: ubuntu-latest
+    name: Start GCP VM
+    
+    steps:
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+      
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+      
+      - name: Start VM Instance
+        run: |
+          echo "🚀 Starting GCP VM: ${{ env.GCP_VM_NAME }}"
+          
+          # Check current VM status
+          VM_STATUS=$(gcloud compute instances describe ${{ env.GCP_VM_NAME }} \
+            --zone=${{ env.GCP_VM_ZONE }} \
+            --project=${{ env.GCP_PROJECT_ID }} \
+            --format="value(status)")
+          
+          echo "Current VM status: $VM_STATUS"
+          
+          if [ "$VM_STATUS" = "RUNNING" ]; then
+            echo "✅ VM is already running"
+          elif [ "$VM_STATUS" = "TERMINATED" ] || [ "$VM_STATUS" = "STOPPED" ]; then
+            echo "⏳ Starting VM..."
+            gcloud compute instances start ${{ env.GCP_VM_NAME }} \
+              --zone=${{ env.GCP_VM_ZONE }} \
+              --project=${{ env.GCP_PROJECT_ID }}
+            
+            # Wait for VM to be ready
+            echo "⏳ Waiting for VM to be ready..."
+            sleep 30
+            
+            # Wait for SSH to be available
+            echo "⏳ Waiting for SSH to be available..."
+            for i in {1..12}; do
+              if gcloud compute ssh ${{ env.GCP_VM_NAME }} \
+                --zone=${{ env.GCP_VM_ZONE }} \
+                --project=${{ env.GCP_PROJECT_ID }} \
+                --command="echo 'SSH ready'" 2>/dev/null; then
+                echo "✅ VM is ready and SSH is available"
+                break
+              fi
+              echo "Attempt $i/12: VM not ready yet, waiting..."
+              sleep 10
+            done
+            
+            echo "✅ VM started successfully"
+          else
+            echo "❌ Unexpected VM status: $VM_STATUS"
+            exit 1
+          fi
+
+  build-android:
+    runs-on: self-hosted
+    name: Build Android APK
+    needs: start-vm
+    
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Clean Build Environment
+        run: |
+          echo "🔍 Checking disk usage before cleanup..."
+          df -h
+          
+          # Get disk usage percentage for root filesystem
+          DISK_USAGE=$(df / | awk 'NR==2 {print $5}' | sed 's/%//')
+          echo "📊 Current disk usage: ${DISK_USAGE}%"
+          
+          # Only clean if disk usage is 95% or higher
+          if [ "$DISK_USAGE" -ge 95 ]; then
+            echo "🧹 Disk usage is ${DISK_USAGE}% - cleaning build environment..."
+            
+            # Clean mounted cache volumes (critical for K8s pod)
+            sudo rm -rf /opt/gradle-cache/* || true
+            sudo rm -rf /opt/android-cache/* || true
+            sudo rm -rf /opt/yarn-cache/* || true
+            sudo rm -rf /opt/npm-cache/* || true
+            sudo rm -rf /opt/ccache/* || true
+            
+            # Clean Gradle caches
+            rm -rf ~/.gradle/caches/ || true
+            rm -rf ~/.gradle/wrapper/ || true
+            rm -rf .gradle/ || true
+            
+            # Clean Android build artifacts
+            rm -rf android/build/ || true
+            rm -rf android/app/build/ || true
+            rm -rf android/.gradle/ || true
+            
+            # Clean Node modules and caches
+            rm -rf node_modules/ || true
+            rm -rf .expo/ || true
+            yarn cache clean || true
+            npm cache clean --force || true
+            
+            # Clean system caches
+            sudo rm -rf /tmp/* || true
+            sudo rm -rf /var/tmp/* || true
+            
+            # Clean Docker if available
+            docker system prune -af --volumes || true
+            
+            echo "📊 Disk usage after cleanup:"
+            df -h
+          else
+            echo "✅ Disk usage is ${DISK_USAGE}% - no cleanup needed (threshold: 95%)"
+          fi
+          
+        continue-on-error: true
+
+      - name: Install Dependencies
+        run: yarn install --frozen-lockfile --production
+
+      - name: Expo Prebuild
+        run: |
+          # npx expo install --fix --skip-dependency-update
+          EXPO_FORCE=1 npx expo prebuild --non-interactive --no-install --platform android
+
+      - name: Make gradlew executable
+        run: chmod +x android/gradlew
+
+      - name: Build Android APK with Gradle
+        run: |
+          cd android
+          
+          # Check available disk space before build
+          echo "📊 Disk space before build:"
+          df -h
+          
+          # Configure Gradle to use mounted cache volumes with size limits
+          mkdir -p /opt/gradle-cache/.gradle
+          export GRADLE_USER_HOME=/opt/gradle-cache/.gradle
+          
+          # Set cache size limits to prevent filling up volumes
+          mkdir -p $GRADLE_USER_HOME
+          echo "org.gradle.caching.max-size=5GB" >> $GRADLE_USER_HOME/gradle.properties
+          echo "org.gradle.daemon.idletimeout=60000" >> $GRADLE_USER_HOME/gradle.properties
+          
+          # Optimized settings for performance with disk space management
+          export GRADLE_OPTS="-Dorg.gradle.parallel=true -Dorg.gradle.workers.max=8 -Dorg.gradle.configureondemand=true -Dorg.gradle.daemon=false -Dorg.gradle.caching=true"
+          export JAVA_OPTS="-Xmx20g -XX:MaxMetaspaceSize=3g -XX:+UseG1GC -XX:+UseStringDeduplication -XX:MaxGCPauseMillis=100"
+          export ANDROID_COMPILE_SDK_OPTS="-Xmx6g"
+          export KOTLIN_OPTS="-Xmx3g"
+          
+          # Clean before build to ensure fresh start
+          ./gradlew clean --no-daemon
+          
+          # Build with controlled caching
+          ./gradlew assembleRelease --build-cache --parallel --max-workers=8 --stacktrace --no-daemon
+          
+          # Clean intermediate files immediately after build
+          rm -rf build/intermediates/ || true
+          rm -rf app/build/intermediates/ || true
+          
+          # Show final disk usage
+          echo "📊 Disk space after build:"
+          df -h
+          
+        continue-on-error: false
+
+      - name: List APK files (Debug)
+        run: |
+          echo "Looking for APK files..."
+          find android -name "*.apk" -type f
+          ls -la android/app/build/outputs/apk/release/ || echo "Release APK directory not found"
+
+      - name: Install AWS CLI
+        run: |
+          echo "🔧 Installing AWS CLI..."
+          
+          # Check if AWS CLI is already installed
+          if command -v aws &> /dev/null; then
+            echo "✅ AWS CLI is already installed"
+            aws --version
+          else
+            echo "📦 Installing AWS CLI..."
+            
+            # Download and install AWS CLI v2
+            curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+            unzip -q awscliv2.zip
+            sudo ./aws/install
+            
+            # Verify installation
+            aws --version
+            echo "✅ AWS CLI installed successfully"
+          fi
+          
+          # Clean up installation files
+          rm -rf awscliv2.zip aws/ || true
+
+      - name: Upload Android APK to S3
+        id: upload_apk
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: us-east-1
+        run: |
+          # Generate timestamp for APK naming
+          TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+          BRANCH_NAME=$(echo "${GITHUB_REF#refs/heads/}" | sed 's/[^a-zA-Z0-9]/-/g')
+          COMMIT_SHORT=$(echo "${{ github.sha }}" | cut -c1-7)
+          
+          # Find the APK file
+          APK_FILE=$(find android/app/build/outputs/apk/release -name "*.apk" -type f | head -1)
+          
+          if [ -z "$APK_FILE" ]; then
+            echo "❌ No APK file found!"
+            exit 1
+          fi
+          
+          # Create new APK name with timestamp
+          APK_NAME="huddle-android-${BRANCH_NAME}-${COMMIT_SHORT}-${TIMESTAMP}.apk"
+          
+          echo "📱 Uploading APK to S3..."
+          echo "Original file: $APK_FILE"
+          echo "S3 key: $APK_NAME"
+          
+          # Upload to S3 bucket
+          aws s3 cp "$APK_FILE" "s3://apkstorehuddle/$APK_NAME" \
+            --metadata "branch=${BRANCH_NAME},commit=${{ github.sha }},build-time=${TIMESTAMP}" \
+            --content-type "application/vnd.android.package-archive"
+          
+          if [ $? -eq 0 ]; then
+            echo "✅ APK uploaded successfully to s3://apkstorehuddle/$APK_NAME"
+            echo "APK_S3_URL=s3://apkstorehuddle/$APK_NAME" >> $GITHUB_OUTPUT
+            echo "APK_NAME=$APK_NAME" >> $GITHUB_OUTPUT
+          else
+            echo "❌ Failed to upload APK to S3"
+            exit 1
+          fi
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            android/app/build/reports/
+            android/build/reports/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Comment PR with APK download link
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const apkName = process.env.APK_NAME || 'APK';
+            const s3Url = process.env.APK_S3_URL || 's3://apkstorehuddle/';
+            
+            const comment = `
+            ## 📱 Android APK Build Complete
+            
+            ✅ APK has been successfully built and uploaded to S3.
+            
+            **Build Details:**
+            - Branch: \`${{ github.head_ref }}\`
+            - Commit: \`${{ github.sha }}\`
+            - APK File: \`${apkName}\`
+            - S3 Location: \`${s3Url}\`
+            
+            📥 **Download APK:**
+            The APK has been uploaded to the S3 bucket \`apkstorehuddle\`. 
+            Contact your admin to access the APK file or use AWS CLI:
+            \`\`\`bash
+            aws s3 cp "${s3Url}" ./
+            \`\`\`
+            
+            > Note: You need AWS credentials to download from S3.
+            `;
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+        env:
+          APK_NAME: ${{ steps.upload_apk.outputs.APK_NAME }}
+          APK_S3_URL: ${{ steps.upload_apk.outputs.APK_S3_URL }}
+
+  stop-vm:
+    runs-on: ubuntu-latest
+    name: Stop GCP VM
+    needs: build-android
+    if: always()
+    
+    steps:
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+      
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+      
+      - name: Stop VM Instance
+        run: |
+          echo "🛑 Stopping GCP VM: ${{ env.GCP_VM_NAME }}"
+          
+          # Check current VM status
+          VM_STATUS=$(gcloud compute instances describe ${{ env.GCP_VM_NAME }} \
+            --zone=${{ env.GCP_VM_ZONE }} \
+            --project=${{ env.GCP_PROJECT_ID }} \
+            --format="value(status)")
+          
+          echo "Current VM status: $VM_STATUS"
+          
+          if [ "$VM_STATUS" = "RUNNING" ]; then
+            echo "⏳ Stopping VM..."
+            gcloud compute instances stop ${{ env.GCP_VM_NAME }} \
+              --zone=${{ env.GCP_VM_ZONE }} \
+              --project=${{ env.GCP_PROJECT_ID }}
+            
+            echo "✅ VM stopped successfully"
+          elif [ "$VM_STATUS" = "TERMINATED" ] || [ "$VM_STATUS" = "STOPPED" ]; then
+            echo "✅ VM is already stopped"
+          else
+            echo "⚠️ VM status: $VM_STATUS (not stopping)"
+          fi

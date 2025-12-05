@@ -1,0 +1,195 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: runner
+  namespace: github-runners
+  labels:
+    app: runner
+    component: build-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: runner
+  template:
+    metadata:
+      labels:
+        app: runner
+        component: build-agent
+    spec:
+      serviceAccountName: github-runner
+      securityContext:
+        fsGroup: 1000
+      containers:
+      - name: runner
+        image: sahaks/android-build-agent:latest
+        imagePullPolicy: Always
+        env:
+        - name: GITHUB_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: github-runner-token
+              key: token
+        - name: RUNNER_NAME
+          value: "android-k8s-runner"
+        - name: GIT_USER_NAME
+          value: "GitHub Actions Bot"
+        - name: GIT_USER_EMAIL
+          value: "actions@huddle-team.com"
+        - name: RUNNER_SCOPE
+          value: "repo"
+        - name: GRADLE_OPTS
+          value: "-Dorg.gradle.daemon=true -Dorg.gradle.parallel=true -Dorg.gradle.jvmargs='-Xmx25g -XX:MaxMetaspaceSize=4g -XX:+UseG1GC -XX:+UseStringDeduplication -XX:MaxGCPauseMillis=100 -XX:G1HeapRegionSize=32m -XX:+UnlockExperimentalVMOptions -XX:+UseLargePages' -Dorg.gradle.workers.max=12 -Dorg.gradle.configureondemand=true -Dorg.gradle.unsafe.configuration-cache=true"
+        - name: NODE_OPTIONS
+          value: "--max-old-space-size=6144"
+        resources:
+          requests:
+            memory: "24Gi"
+            cpu: "3"
+            ephemeral-storage: "28Gi"
+          limits:
+            memory: "64Gi"
+            cpu: "7"
+            ephemeral-storage: "100Gi"
+        volumeMounts:
+        - name: gradle-cache
+          mountPath: /opt/gradle-cache
+        - name: yarn-cache
+          mountPath: /opt/yarn-cache
+        - name: npm-cache
+          mountPath: /opt/npm-cache
+        - name: ccache
+          mountPath: /opt/ccache
+        - name: android-cache
+          mountPath: /opt/android-cache
+        - name: workspace
+          mountPath: /home/runner/_work
+        securityContext:
+          runAsUser: 1000
+          runAsGroup: 1000
+        livenessProbe:
+          exec:
+            command:
+            - /bin/bash
+            - -c
+            - "pgrep -f 'Runner.Listener' > /dev/null"
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          exec:
+            command:
+            - /bin/bash
+            - -c
+            - "test -f /home/runner/actions-runner/.runner"
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 5
+      volumes:
+      - name: gradle-cache
+        persistentVolumeClaim:
+          claimName: gradle-cache-pvc
+      - name: yarn-cache
+        persistentVolumeClaim:
+          claimName: yarn-cache-pvc
+      - name: npm-cache
+        persistentVolumeClaim:
+          claimName: npm-cache-pvc
+      - name: ccache
+        persistentVolumeClaim:
+          claimName: ccache-pvc
+      - name: android-cache
+        persistentVolumeClaim:
+          claimName: android-cache-pvc
+      - name: workspace
+        emptyDir:
+          sizeLimit: 20Gi
+      restartPolicy: Always
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: github-runner
+  namespace: github-runners
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: github-runner-token
+  namespace: github-runners
+type: Opaque
+data:
+  token: "QkhaV0FBR1NYVFZaNEJFUllRTjVWNFRJNDRWN00="
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gradle-cache-pvc
+  namespace: github-runners
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: ssd
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: yarn-cache-pvc
+  namespace: github-runners
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: ssd
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: npm-cache-pvc
+  namespace: github-runners
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: ssd
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ccache-pvc
+  namespace: github-runners
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: ssd
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: android-cache-pvc
+  namespace: github-runners
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 8Gi
+  storageClassName: ssd
